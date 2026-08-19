@@ -1,0 +1,154 @@
+{
+  "name": "MonSys MCP Server",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "monsys"
+      },
+      "id": "0e136029-8973-4737-b1cb-13d1ea968911",
+      "name": "MonSys MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        288,
+        304
+      ],
+      "webhookId": "cb3887d6-aa47-4bd5-aaff-191994463e04"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Returns the live health of every monitored node: its name, the site it belongs to, whether it is up or down, its current latency in milliseconds, its 7-day and 30-day uptime percentage, and the result of the last check. Use this to answer any question about what is currently up, what is slow, or how reliable a particular service has been.",
+        "url": "https://monsys.auniquedeveloper.com/api/agent/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "optimizeResponse": true,
+        "dataField": "nodes"
+      },
+      "id": "d14bc427-cc72-4bc2-bb2d-3fe32fa84a92",
+      "name": "get_node_health",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        48,
+        560
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "7WNzZRFFVO8WGuRy",
+          "name": "Bearer Auth account 2"
+        },
+        "httpHeaderAuth": {
+          "id": "HIOPoLLLO6yeRSmB",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Returns the most recent monitoring events in reverse chronological order. Each event has a timestamp, a severity (down, crit, warn or recovered), the affected site, and a message describing what happened. Use this to answer questions about outages, when something broke, and whether it has recovered.",
+        "url": "https://monsys.auniquedeveloper.com/api/agent/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "optimizeResponse": true,
+        "dataField": "recentEvents"
+      },
+      "id": "e4936bcd-f98e-4e1c-922f-7556b24874bc",
+      "name": "get_recent_incidents",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        288,
+        560
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "7WNzZRFFVO8WGuRy",
+          "name": "Bearer Auth account 2"
+        },
+        "httpHeaderAuth": {
+          "id": "HIOPoLLLO6yeRSmB",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Returns today's aggregated report: average availability across all nodes, total incidents, number of events logged, how many nodes are monitored, and a per-node breakdown with uptime percentage, incident count, average latency and number of checks performed. Use this for summaries, daily standups and trend questions rather than live status.",
+        "url": "https://monsys.auniquedeveloper.com/api/agent/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "optimizeResponse": true,
+        "dataField": "today"
+      },
+      "id": "f0693c7a-84b3-417a-97e3-102a8f5486c7",
+      "name": "get_todays_report",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        528,
+        560
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "7WNzZRFFVO8WGuRy",
+          "name": "Bearer Auth account 2"
+        },
+        "httpHeaderAuth": {
+          "id": "HIOPoLLLO6yeRSmB",
+          "name": "Header Auth account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "get_node_health": {
+      "ai_tool": [
+        [
+          {
+            "node": "MonSys MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_recent_incidents": {
+      "ai_tool": [
+        [
+          {
+            "node": "MonSys MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_todays_report": {
+      "ai_tool": [
+        [
+          {
+            "node": "MonSys MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "d95c469e-ee08-4a5c-ba97-66bdc9d50b74",
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp",
+    "instanceId": "1fd943afeddc814d81bebce7d10f14d91e82cac626b88d59e2ee71ed58ff479e"
+  },
+  "nodeGroups": [],
+  "id": "A1EfV1SEuo17aor3",
+  "tags": []
+}
